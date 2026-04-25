@@ -1,0 +1,26 @@
+{
+  "id": "evs_6",
+  "subject": "Environmental Studies",
+  "class": 6,
+  "title": "Water — The Source of Life",
+  "title_hi": "पानी — जीवन का स्रोत",
+  "content": "Water is essential for all living things. 71% of Earth's surface is covered with water. But only 3% is fresh water that we can drink. Water comes from rain, rivers, lakes, and groundwater. The water cycle explains how water moves from oceans → clouds → rain → rivers → back to ocean. We must save water because it is precious. In villages, rivers and ponds are the main sources of water.",
+  "content_hi": "पानी सभी जीवित चीजों के लिए जरूरी है। पृथ्वी की 71% सतह पानी से ढकी है। लेकिन केवल 3% मीठा पानी है जो हम पी सकते हैं। पानी बारिश, नदियों, झीलों और भूजल से आता है। जल चक्र बताता है कि पानी कैसे चलता है।",
+  "key_points": [
+    "Water covers 71% of Earth's surface",
+    "Only 3% of water is drinkable fresh water",
+    "Water cycle: ocean → cloud → rain → river → ocean",
+    "Plants and animals both need water to survive",
+    "Save water — turn off taps when not in use"
+  ],
+  "key_points_hi": [
+    "पानी पृथ्वी की 71% सतह ढकता है",
+    "केवल 3% पानी पीने योग्य है",
+    "जल चक्र: समुद्र → बादल → बारिश → नदी → समुद्र",
+    "पेड़-पौधे और जानवर दोनों को पानी चाहिए",
+    "पानी बचाओ — नल बंद रखो"
+  ],
+  "activity": "Ask your grandparents: How did your village get water 50 years ago? Compare with today!",
+  "activity_hi": "अपने दादा-दादी से पूछो: 50 साल पहले तुम्हारे गांव में पानी कैसे आता था? आज से तुलना करो!",
+  "icon": "💧"
+}

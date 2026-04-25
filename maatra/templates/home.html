@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}MAATRA — Home{% endblock %}
+
+{% block content %}
+<div class="home-page">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="header-left">
+      <div class="logo-icon-sm">🌿</div>
+      <span class="logo-text-sm">MAATRA</span>
+    </div>
+    <div class="header-center">
+      <span class="welcome-text" data-i18n="home_welcome">Welcome</span>,
+      <strong>{{ session.get('student_name', 'Student') }}</strong>
+    </div>
+    <div class="header-right">
+      <div class="badge-group">
+        <span class="info-badge">Class {{ session.get('grade','6') }}</span>
+        <span class="info-badge">{{ session.get('board','CBSE') }}</span>
+      </div>
+      <a href="/logout" class="btn-logout" data-i18n="logout_btn">Logout</a>
+    </div>
+  </header>
+
+  <!-- Language switcher -->
+  <div class="lang-switcher-bar">
+    <span>🌐</span>
+    <select id="lang-switcher" onchange="switchLanguage(this.value)">
+      <option value="en"  {% if session.get('language')=='en'  %}selected{% endif %}>🇬🇧 English</option>
+      <option value="hi"  {% if session.get('language')=='hi'  %}selected{% endif %}>🇮🇳 हिंदी</option>
+      <option value="gondi" {% if session.get('language')=='gondi' %}selected{% endif %}>🌳 गोंडी</option>
+      <option value="santali" {% if session.get('language')=='santali' %}selected{% endif %}>🏔️ ᱥᱟᱱᱛᱟᱲᱤ</option>
+      <option value="bhili" {% if session.get('language')=='bhili' %}selected{% endif %}>🏞️ भीली</option>
+      <option value="mundari" {% if session.get('language')=='mundari' %}selected{% endif %}>🌾 मुंडारी</option>
+    </select>
+    <span id="tts-fallback-note" class="fallback-note" style="display:none" data-i18n="tts_fallback_note"></span>
+  </div>
+
+  <!-- Feature Cards Grid -->
+  <main class="features-grid">
+
+    <!-- Feature 1: Voice Learning -->
+    <div class="feature-card" id="card-voice">
+      <div class="feature-icon">🎙️</div>
+      <h3 data-i18n="feature_voice">Voice Learning</h3>
+      <p data-i18n="feature_voice_desc">Listen to lessons in your language</p>
+      <div class="feature-body">
+        <textarea id="tts-text" rows="3" placeholder="Type text to hear..." data-i18n-placeholder="type_text"></textarea>
+        <button class="btn-feature" onclick="speakText()" data-i18n="listen_btn">Listen</button>
+        <div id="tts-player" style="display:none; margin-top:0.5rem;">
+          <audio id="audio-player" controls style="width:100%;"></audio>
+        </div>
+        <div id="tts-status" class="status-msg"></div>
+      </div>
+    </div>
+
+    <!-- Feature 2: Scan & Explain -->
+    <div class="feature-card" id="card-scan">
+      <div class="feature-icon">📸</div>
+      <h3 data-i18n="feature_scan">Scan & Explain</h3>
+      <p data-i18n="feature_scan_desc">Upload a textbook page for AI explanation</p>
+      <div class="feature-body">
+        <label class="file-upload-label">
+          <input type="file" id="scan-file" accept="image/*" onchange="handleScanUpload(this)"/>
+          <span data-i18n="upload_btn">📎 Upload Image</span>
+        </label>
+        <div id="scan-status" class="status-msg"></div>
+        <div id="scan-results" style="display:none;">
+          <div class="result-box">
+            <strong data-i18n="extracted_label">Extracted Text</strong>
+            <pre id="scan-extracted"></pre>
+          </div>
+          <div class="result-box">
+            <strong data-i18n="explanation_label">AI Explanation</strong>
+            <div id="scan-explanation"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3: Language Toggle (visual demo card) -->
+    <div class="feature-card" id="card-toggle">
+      <div class="feature-icon">🌐</div>
+      <h3 data-i18n="feature_toggle">Change Language</h3>
+      <p data-i18n="feature_toggle_desc">Switch between 6 languages anytime</p>
+      <div class="feature-body">
+        <div class="lang-pill-grid">
+          <button class="lang-pill" onclick="switchLanguage('en')">🇬🇧 EN</button>
+          <button class="lang-pill" onclick="switchLanguage('hi')">🇮🇳 HI</button>
+          <button class="lang-pill" onclick="switchLanguage('gondi')">🌳 GON</button>
+          <button class="lang-pill" onclick="switchLanguage('santali')">🏔️ SAN</button>
+          <button class="lang-pill" onclick="switchLanguage('bhili')">🏞️ BHI</button>
+          <button class="lang-pill" onclick="switchLanguage('mundari')">🌾 MUN</button>
+        </div>
+        <div id="toggle-status" class="status-msg"></div>
+      </div>
+    </div>
+
+    <!-- Feature 4: AI Tutor -->
+    <div class="feature-card feature-card-wide" id="card-tutor">
+      <div class="feature-icon">🧠</div>
+      <h3 data-i18n="feature_tutor">AI Tutor</h3>
+      <p data-i18n="feature_tutor_desc">Ask any doubt, get instant answers</p>
+      <div class="feature-body">
+        <div id="chat-messages" class="chat-box">
+          <div class="chat-bubble bot-bubble">
+            👋 नमस्ते! I am MAATRA, your AI tutor. Ask me anything about your lessons!
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="doubt-input" placeholder="Type your doubt here..."
+                 data-i18n-placeholder="type_doubt"
+                 onkeydown="if(event.key==='Enter') askDoubt()"/>
+          <button class="btn-feature" onclick="askDoubt()" data-i18n="ask_btn">Ask</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 5: Offline Lessons -->
+    <div class="feature-card" id="card-offline">
+      <div class="feature-icon">📶</div>
+      <h3 data-i18n="feature_offline">Offline Lessons</h3>
+      <p data-i18n="feature_offline_desc">Learn without internet connection</p>
+      <div class="feature-body">
+        <div id="lesson-list" class="lesson-list">
+          <button class="lesson-btn" onclick="loadLesson('science_6')">🌿 Science — Plants (Class 6)</button>
+          <button class="lesson-btn" onclick="loadLesson('math_6')">🔢 Math — Fractions (Class 6)</button>
+          <button class="lesson-btn" onclick="loadLesson('evs_6')">💧 EVS — Water Cycle (Class 6)</button>
+        </div>
+        <div id="lesson-content" style="display:none;" class="lesson-content">
+          <button class="back-btn" onclick="closelesson()" data-i18n="back_btn">← Back</button>
+          <h4 id="lesson-title"></h4>
+          <p id="lesson-text"></p>
+          <ul id="lesson-keypoints"></ul>
+          <div class="activity-box">
+            <strong>🎯 Activity:</strong>
+            <span id="lesson-activity"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const LANG        = "{{ session.get('language', 'en') }}";
+  const STUDENT_CLASS = "{{ session.get('grade', '6') }}";
+  applyTranslations(LANG);
+  updateFallbackNote(LANG);
+</script>
+{% endblock %}

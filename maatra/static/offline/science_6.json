@@ -1,0 +1,26 @@
+{
+  "id": "science_6",
+  "subject": "Science",
+  "class": 6,
+  "title": "Plants — Our Green Friends",
+  "title_hi": "पौधे — हमारे हरे दोस्त",
+  "content": "Plants are living things that make their own food using sunlight, water, and air. This process is called photosynthesis. Plants have roots, stem, leaves, flowers, and fruits. Roots hold the plant in the soil and absorb water. Leaves make food using sunlight. Flowers help in reproduction.",
+  "content_hi": "पौधे जीवित चीजें हैं जो सूरज की रोशनी, पानी और हवा का उपयोग करके अपना भोजन बनाते हैं। इस प्रक्रिया को प्रकाश संश्लेषण कहते हैं। पौधों में जड़, तना, पत्तियां, फूल और फल होते हैं।",
+  "key_points": [
+    "Plants make food through photosynthesis",
+    "Roots absorb water from soil",
+    "Leaves use sunlight to make food",
+    "Flowers help plants reproduce",
+    "Plants give us oxygen to breathe"
+  ],
+  "key_points_hi": [
+    "पौधे प्रकाश संश्लेषण से भोजन बनाते हैं",
+    "जड़ें मिट्टी से पानी सोखती हैं",
+    "पत्तियां सूरज की रोशनी से भोजन बनाती हैं",
+    "फूल पौधों को प्रजनन में मदद करते हैं",
+    "पौधे हमें सांस लेने के लिए ऑक्सीजन देते हैं"
+  ],
+  "activity": "Find 3 plants near your home. Draw them and label their parts.",
+  "activity_hi": "अपने घर के पास 3 पौधे खोजें। उन्हें बनाएं और उनके हिस्सों को लेबल करें।",
+  "icon": "🌿"
+}

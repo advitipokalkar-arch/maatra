@@ -1,0 +1,26 @@
+{
+  "id": "math_6",
+  "subject": "Mathematics",
+  "class": 6,
+  "title": "Fractions — Sharing Things Equally",
+  "title_hi": "भिन्न — चीजों को बराबर बांटना",
+  "content": "A fraction represents a part of a whole. When we cut a roti into 4 equal parts and eat 1 part, we have eaten 1/4 of the roti. The number on top is called the numerator (how many parts we took). The number on the bottom is called the denominator (total equal parts). Example: 3/4 means 3 parts out of 4 equal parts.",
+  "content_hi": "भिन्न किसी पूरी चीज का एक हिस्सा दर्शाता है। जब हम एक रोटी को 4 बराबर टुकड़ों में काटते हैं और 1 टुकड़ा खाते हैं, तो हमने रोटी का 1/4 खाया है। ऊपर की संख्या को अंश (हमने कितने हिस्से लिए) कहते हैं। नीचे की संख्या को हर (कुल बराबर हिस्से) कहते हैं।",
+  "key_points": [
+    "Fraction = part of a whole thing",
+    "Numerator = top number (parts taken)",
+    "Denominator = bottom number (total parts)",
+    "1/2 means 1 part out of 2 equal parts",
+    "Like fractions have the same denominator"
+  ],
+  "key_points_hi": [
+    "भिन्न = पूरी चीज का हिस्सा",
+    "अंश = ऊपर की संख्या (लिए गए हिस्से)",
+    "हर = नीचे की संख्या (कुल हिस्से)",
+    "1/2 मतलब 2 बराबर हिस्सों में से 1 हिस्सा",
+    "समान भिन्नों का हर एक जैसा होता है"
+  ],
+  "activity": "Take a mango and cut it into equal pieces. Write the fraction for each piece!",
+  "activity_hi": "एक आम लो और उसे बराबर टुकड़ों में काटो। हर टुकड़े के लिए भिन्न लिखो!",
+  "icon": "🔢"
+}

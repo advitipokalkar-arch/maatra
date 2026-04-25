@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}MAATRA — Login{% endblock %}
+
+{% block content %}
+{% set lang = session.get('language', 'en') %}
+<div class="auth-page">
+  <div class="auth-card">
+    <!-- Language badge -->
+    <div class="lang-badge" id="lang-badge">
+      {{ {'en':'🇬🇧 English','hi':'🇮🇳 हिंदी','gondi':'🌳 गोंडी','santali':'🏔️ ᱥᱟᱱᱛᱟᱲᱤ','bhili':'🏞️ भीली','mundari':'🌾 मुंडारी'}.get(lang,'🌐') }}
+    </div>
+
+    <div class="auth-logo">
+      <div class="logo-icon-sm">🌿</div>
+      <span class="logo-text-sm">MAATRA</span>
+    </div>
+
+    <h2 class="auth-title" data-i18n="login_title">Welcome to MAATRA</h2>
+
+    {% if error %}
+    <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login" class="auth-form">
+      <div class="form-group">
+        <label data-i18n="name_label">Your Name</label>
+        <input type="text" name="name" required placeholder="Enter your name" autocomplete="name"/>
+      </div>
+      <div class="form-group">
+        <label data-i18n="phone_label">Phone Number</label>
+        <input type="tel" name="phone" required placeholder="10-digit number" pattern="[0-9]{10}" autocomplete="tel"/>
+      </div>
+      <div class="form-group">
+        <label data-i18n="password_label">Password</label>
+        <input type="password" name="password" required placeholder="Enter password" autocomplete="current-password"/>
+      </div>
+      <button type="submit" class="btn-primary" data-i18n="login_btn">Login</button>
+    </form>
+
+    <a href="/" class="back-link">← Change Language</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const LANG = "{{ session.get('language', 'en') }}";
+  applyTranslations(LANG);
+</script>
+{% endblock %}

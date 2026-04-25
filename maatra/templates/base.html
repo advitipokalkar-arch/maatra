@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}MAATRA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+OlChiki:wght@400;700&display=swap" rel="stylesheet"/>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Tribal art watermark -->
+  <div class="tribal-watermark" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.06" fill="#E05C1A">
+        <polygon points="100,10 190,55 190,145 100,190 10,145 10,55"/>
+        <polygon points="100,30 170,65 170,135 100,170 30,135 30,65"/>
+        <circle cx="100" cy="100" r="25"/>
+        <line x1="100" y1="10" x2="100" y2="190" stroke="#E05C1A" stroke-width="2"/>
+        <line x1="10" y1="100" x2="190" y2="100" stroke="#E05C1A" stroke-width="2"/>
+        <line x1="30" y1="30" x2="170" y2="170" stroke="#E05C1A" stroke-width="1"/>
+        <line x1="170" y1="30" x2="30" y2="170" stroke="#E05C1A" stroke-width="1"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#E05C1A" stroke-width="2"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2D6A4F" stroke-width="1"/>
+      </g>
+    </svg>
+  </div>
+
+  {% block content %}{% endblock %}
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

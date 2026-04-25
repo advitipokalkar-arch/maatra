@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}MAATRA — Choose Your Language{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+  <header class="landing-header">
+    <div class="logo-block">
+      <div class="logo-icon">🌿</div>
+      <h1 class="logo-text">MAATRA</h1>
+    </div>
+    <p class="tagline">Learn in the language of your mother tongue</p>
+    <p class="tagline-sub">अपनी मातृभाषा में सीखें</p>
+  </header>
+
+  <section class="lang-section">
+    <h2 class="section-heading">Choose Your Language / अपनी भाषा चुनें</h2>
+    <div class="lang-grid">
+
+      <!-- English -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="en"/>
+        <button type="submit" class="lang-card lang-en">
+          <div class="lang-icon">🇬🇧</div>
+          <div class="lang-native">English</div>
+          <div class="lang-english">English</div>
+          <div class="lang-region">National</div>
+        </button>
+      </form>
+
+      <!-- Hindi -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="hi"/>
+        <button type="submit" class="lang-card lang-hi">
+          <div class="lang-icon">🇮🇳</div>
+          <div class="lang-native">हिंदी</div>
+          <div class="lang-english">Hindi</div>
+          <div class="lang-region">National</div>
+        </button>
+      </form>
+
+      <!-- Gondi -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="gondi"/>
+        <button type="submit" class="lang-card lang-tribal">
+          <div class="lang-icon">🌳</div>
+          <div class="lang-native">गोंडी</div>
+          <div class="lang-english">Gondi</div>
+          <div class="lang-region">Central India</div>
+        </button>
+      </form>
+
+      <!-- Santali -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="santali"/>
+        <button type="submit" class="lang-card lang-tribal">
+          <div class="lang-icon">🏔️</div>
+          <div class="lang-native">ᱥᱟᱱᱛᱟᱲᱤ</div>
+          <div class="lang-english">Santali</div>
+          <div class="lang-region">East India • Ol Chiki Script</div>
+        </button>
+      </form>
+
+      <!-- Bhili -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="bhili"/>
+        <button type="submit" class="lang-card lang-tribal">
+          <div class="lang-icon">🏞️</div>
+          <div class="lang-native">भीली</div>
+          <div class="lang-english">Bhili</div>
+          <div class="lang-region">West India</div>
+        </button>
+      </form>
+
+      <!-- Mundari -->
+      <form method="POST" action="/set-language">
+        <input type="hidden" name="language" value="mundari"/>
+        <button type="submit" class="lang-card lang-tribal">
+          <div class="lang-icon">🌾</div>
+          <div class="lang-native">मुंडारी</div>
+          <div class="lang-english">Mundari</div>
+          <div class="lang-region">Jharkhand</div>
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <p>🏫 Empowering tribal students across India · PS01 Hackathon Project</p>
+  </footer>
+</div>
+{% endblock %}

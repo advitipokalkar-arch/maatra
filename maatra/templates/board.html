@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}MAATRA — Select Board{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card board-card">
+    <div class="auth-logo">
+      <div class="logo-icon-sm">🌿</div>
+      <span class="logo-text-sm">MAATRA</span>
+    </div>
+
+    <h2 class="auth-title" data-i18n="select_board">Select Your Board</h2>
+
+    <form method="POST" action="/board" class="board-form">
+
+      <div class="board-grid">
+        <label class="board-option">
+          <input type="radio" name="board" value="CBSE" required/>
+          <span class="board-btn">📚 CBSE</span>
+        </label>
+        <label class="board-option">
+          <input type="radio" name="board" value="ICSE"/>
+          <span class="board-btn">📘 ICSE</span>
+        </label>
+        <label class="board-option">
+          <input type="radio" name="board" value="Telangana"/>
+          <span class="board-btn">🏛️ Telangana State</span>
+        </label>
+        <label class="board-option">
+          <input type="radio" name="board" value="Maharashtra"/>
+          <span class="board-btn">🏛️ Maharashtra State</span>
+        </label>
+        <label class="board-option">
+          <input type="radio" name="board" value="Jharkhand"/>
+          <span class="board-btn">🏛️ Jharkhand State</span>
+        </label>
+      </div>
+
+      <h3 class="class-heading" data-i18n="select_class">Select Your Class</h3>
+      <div class="class-grid">
+        {% for c in range(6, 11) %}
+        <label class="class-option">
+          <input type="radio" name="grade" value="{{ c }}" {% if c == 6 %}required{% endif %}/>
+          <span class="class-btn">{{ c }}</span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn-primary" data-i18n="continue_btn">Continue</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const LANG = "{{ session.get('language', 'en') }}";
+  applyTranslations(LANG);
+
+  // Highlight selected radio options visually
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${radio.name}"]`).forEach(r => {
+        r.parentElement.querySelector('span').classList.remove('selected');
+      });
+      radio.parentElement.querySelector('span').classList.add('selected');
+    });
+  });
+</script>
+{% endblock %}
